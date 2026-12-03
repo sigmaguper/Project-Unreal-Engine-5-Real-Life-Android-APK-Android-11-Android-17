@@ -10,7 +10,7 @@
 
 </div>
 
-> **Project status / 状态 / 状態 / Статус:** Early development and planning. This repository is not a finished game. The screenshots below are third-party visual references, not screenshots of this project. No verified APK is available yet.
+> **Project status / 状态 / 状態 / Статус:** Early development. A first C++ gameplay foundation is now in the repository, including a drivable greybox car, waypoint AI traffic, a generated test road and a basic HUD. This is not a finished game. The images below are third-party visual references, not screenshots of this project. No verified APK is available yet.
 
 ---
 
