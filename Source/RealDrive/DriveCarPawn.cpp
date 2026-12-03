@@ -120,10 +120,21 @@ void ADriveCarPawn::Tick(float DeltaSeconds)
     const float SpeedFactor = FMath::Clamp(FMath::Abs(CurrentSpeed) / 900.0f, 0.12f, 1.0f);
     const float ReverseSign = CurrentSpeed >= 0.0f ? 1.0f : -1.0f;
     const float YawDelta = SteeringInput * SteeringRate * SpeedFactor * ReverseSign * SafeDt;
-    AddActorWorldRotation(FRotator(0, YawDelta, 0));
 
-    FVector Forward = GetActorForwardVector();
-    FVector Velocity = Forward * CurrentSpeed;
+    // A small lateral component gives the car weight transfer and controllable slip
+    // without the cost of a full Chaos vehicle setup in this lightweight prototype.
+    LateralSpeed -= SteeringInput * FMath::Abs(CurrentSpeed)
+        * FMath::DegreesToRadians(YawDelta) * 0.35f;
+    LateralSpeed = FMath::FInterpTo(LateralSpeed, 0.0f, SafeDt, 2.4f);
+    LateralSpeed = FMath::Clamp(LateralSpeed, -FMath::Abs(CurrentSpeed) * 0.28f,
+        FMath::Abs(CurrentSpeed) * 0.28f);
+
+    AddActorWorldRotation(FRotator(0, YawDelta, 0));
+    const FVector Velocity = GetActorForwardVector() * CurrentSpeed
+        + GetActorRightVector() * LateralSpeed;
     AddActorWorldOffset(Velocity * SafeDt, true);
+
+    if (FollowCamera)
+        FollowCamera->SetFieldOfView(80.0f + SpeedFactor * 8.0f);
     UpdateWheels(SafeDt);
 }
