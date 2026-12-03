@@ -1,0 +1,29 @@
+# Unreal Engine generated directories
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.vscode/
+.idea/
+
+# Build outputs
+Build/
+*.apk
+*.aab
+*.obb
+*.ipa
+
+# IDE and OS files
+.DS_Store
+Thumbs.db
+*.sln
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Android signing material
+*.keystore
+*.jks
+local.properties
