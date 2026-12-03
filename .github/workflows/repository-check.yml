@@ -1,0 +1,36 @@
+name: Repository checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate required project documentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s README.md
+          test -s Docs/GAME_DESIGN.md
+          test -s Docs/MOBILE_OPTIMIZATION.md
+          test -s Docs/ANDROID_BUILD.md
+          echo "Repository documentation checks passed."
+
+      - name: Check for accidental signing files
+        shell: bash
+        run: |
+          if find . -type f \( -name '*.keystore' -o -name '*.jks' \) -not -path './.git/*' | grep -q .; then
+            echo "Signing material must not be committed to the repository."
+            exit 1
+          fi
