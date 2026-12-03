@@ -39,6 +39,7 @@ private:
     float SteeringInput = 0.0f;
     float BrakeInput = 0.0f;
     float CurrentSpeed = 0.0f;
+    float LateralSpeed = 0.0f;
     float CurrentSteerAngle = 0.0f;
     bool bAIControlled = false;
     int32 AIIndex = 0;
