@@ -1,32 +1,20 @@
-# Android Build and Compatibility
+# Android packaging notes
 
-## Intended platform range
+The project is configured as an ARM64-first Unreal Engine project. The current Android settings are a starting point, not proof of device compatibility.
 
-The project targets Android 11 through Android 17. Compatibility must be verified against the selected Unreal Engine release and its supported Android SDK, NDK, JDK, Gradle, and target API requirements.
+## Intended baseline
 
-Android 17 support must not be inferred merely from setting a manifest value. It requires a toolchain and engine version that support the relevant platform/API level, plus installation and runtime tests.
+- Minimum Android API: 30 (Android 11).
+- Current target SDK setting: 35, subject to the installed Unreal Engine 5.4 toolchain.
+- ABI: ARM64.
+- Intended test range: Android 11 through Android 17.
 
-## Required build environment
+Android 13 is API 33. Android 17 is API 37. Supporting an OS version and targeting its SDK are different things: the minimum SDK controls the oldest installable Android version, while the target SDK controls the platform behavior level the app declares. Do not claim Android 17 validation until a compatible toolchain and physical-device tests have been completed.
 
-- A supported Unreal Engine 5 installation.
-- Android Studio/SDK components required by that Unreal Engine release.
-- The exact NDK and JDK versions required by the engine.
-- ARM64 Android packaging support.
-- Sufficient disk space for the engine, intermediate files, and packaged output.
+## Required local setup
+
+Install a supported Unreal Engine 5.4 build and the Android SDK, NDK, JDK and Gradle versions recommended by that exact Unreal release. Configure the SDK paths in Unreal Editor, generate project files, compile the C++ targets, then package an ARM64 build.
 
 ## GitHub Actions
 
-GitHub-hosted runners do not come with a licensed Unreal Engine installation. A genuine APK build workflow therefore requires a self-hosted runner or other authorized build machine with Unreal Engine and the Android toolchain installed.
-
-Never put Epic account credentials, signing keys, keystores, or passwords in source files. Use protected repository secrets on a trusted runner when signing is configured.
-
-## Release checklist
-
-- [ ] Project opens in the declared Unreal Engine version.
-- [ ] Android toolchain passes Unreal's SDK validation.
-- [ ] Development APK builds successfully.
-- [ ] APK installs on Android 11.
-- [ ] APK installs and launches on each supported newer Android test version.
-- [ ] Touch input, audio, suspend/resume, and storage behavior are tested.
-- [ ] Long-session performance and thermal behavior are profiled.
-- [ ] Shipping build is tested before publishing.
+The repository validation workflow does not build Unreal Engine or produce an APK. A real automated package job needs a trusted self-hosted runner with Unreal Engine installed and authorized, plus the Android toolchain and required environment configuration.
