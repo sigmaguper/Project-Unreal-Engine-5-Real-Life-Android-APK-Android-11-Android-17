@@ -18,6 +18,7 @@ public:
     virtual void Tick(float DeltaSeconds) override;
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
     void SetAIDriver(bool bEnabled, int32 DriverIndex = 0);
+    float GetSpeedKmh() const { return FMath::Abs(CurrentSpeed) * 0.036f; }
 
 protected:
     virtual void BeginPlay() override;
