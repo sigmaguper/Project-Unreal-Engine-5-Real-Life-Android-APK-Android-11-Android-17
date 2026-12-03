@@ -23,8 +23,8 @@ void ARealDriveGameMode::BeginPlay()
     World->SpawnActor<ADriveWorldBuilder>(ADriveWorldBuilder::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator);
 
     const FVector BotStarts[] = {
-        FVector(-700, 260, 100), FVector(-1250, -260, 100),
-        FVector(-1850, 340, 100), FVector(-2450, -340, 100)
+        FVector(-700, 260, 10), FVector(-1250, -260, 10),
+        FVector(-1850, 340, 10), FVector(-2450, -340, 10)
     };
     for (int32 i = 0; i < UE_ARRAY_COUNT(BotStarts); ++i)
     {
@@ -37,7 +37,7 @@ AActor* ARealDriveGameMode::ChoosePlayerStart_Implementation(AController* Player
 {
     if (UWorld* World = GetWorld())
     {
-        return World->SpawnActor<APlayerStart>(APlayerStart::StaticClass(), FVector(0, 0, 130), FRotator::ZeroRotator);
+        return World->SpawnActor<APlayerStart>(APlayerStart::StaticClass(), FVector(0, 0, 10), FRotator::ZeroRotator);
     }
     return Super::ChoosePlayerStart_Implementation(Player);
 }
