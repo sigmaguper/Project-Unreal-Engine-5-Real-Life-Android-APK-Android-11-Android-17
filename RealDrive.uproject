@@ -1,0 +1,9 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.4",
+  "Category": "Games",
+  "Description": "RealDrive: optimized offline open-road driving prototype for Android.",
+  "Modules": [
+    { "Name": "RealDrive", "Type": "Runtime", "LoadingPhase": "Default" }
+  ]
+}
