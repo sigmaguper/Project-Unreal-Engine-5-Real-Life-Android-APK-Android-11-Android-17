@@ -17,7 +17,24 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate required project documentation
+      - name: Validate Unreal project structure
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s RealDrive.uproject
+          test -s Source/RealDrive.Target.cs
+          test -s Source/RealDriveEditor.Target.cs
+          test -s Source/RealDrive/RealDrive.Build.cs
+          test -s Source/RealDrive/DriveCarPawn.cpp
+          test -s Source/RealDrive/DriveCarPawn.h
+          test -s Source/RealDrive/RealDriveGameMode.cpp
+          test -s Source/RealDrive/DriveWorldBuilder.cpp
+          test -s Source/RealDrive/DriveHUD.cpp
+          test -s Config/DefaultEngine.ini
+          python3 -c "import json; json.load(open('RealDrive.uproject', encoding='utf-8'))"
+          echo "Unreal project structure checks passed."
+
+      - name: Validate project documentation
         shell: bash
         run: |
           set -euo pipefail
@@ -25,7 +42,9 @@ jobs:
           test -s Docs/GAME_DESIGN.md
           test -s Docs/MOBILE_OPTIMIZATION.md
           test -s Docs/ANDROID_BUILD.md
-          echo "Repository documentation checks passed."
+          test -s Docs/IMPLEMENTATION_STATUS.md
+          test -s Docs/CONTROLS.md
+          echo "Documentation checks passed."
 
       - name: Check for accidental signing files
         shell: bash
