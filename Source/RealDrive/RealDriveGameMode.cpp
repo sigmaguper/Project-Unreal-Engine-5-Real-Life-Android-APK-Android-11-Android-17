@@ -3,6 +3,8 @@
 #include "DriveWorldBuilder.h"
 #include "DriveHUD.h"
 #include "Engine/World.h"
+#include "GameFramework/PlayerStart.h"
+#include "GameFramework/Controller.h"
 #include "UObject/ConstructorHelpers.h"
 
 ARealDriveGameMode::ARealDriveGameMode()
@@ -29,4 +31,13 @@ void ARealDriveGameMode::BeginPlay()
         ADriveCarPawn* Bot = World->SpawnActor<ADriveCarPawn>(ADriveCarPawn::StaticClass(), BotStarts[i], FRotator::ZeroRotator);
         if (Bot) Bot->SetAIDriver(true, i);
     }
+}
+
+AActor* ARealDriveGameMode::ChoosePlayerStart_Implementation(AController* Player)
+{
+    if (UWorld* World = GetWorld())
+    {
+        return World->SpawnActor<APlayerStart>(APlayerStart::StaticClass(), FVector(0, 0, 130), FRotator::ZeroRotator);
+    }
+    return Super::ChoosePlayerStart_Implementation(Player);
 }
