@@ -40,7 +40,7 @@ ADriveCarPawn::ADriveCarPawn()
         Wheel->SetupAttachment(Chassis);
         if (CylinderMesh.Succeeded()) Wheel->SetStaticMesh(CylinderMesh.Object);
         Wheel->SetRelativeLocation(WheelPositions[i]);
-        Wheel->SetRelativeRotation(FRotator(0, 0, 90));
+        Wheel->SetRelativeRotation(FRotator(90, 0, 0));
         Wheel->SetRelativeScale3D(FVector(0.43f, 0.20f, 0.43f));
         Wheel->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         Wheels.Add(Wheel);
@@ -51,9 +51,9 @@ void ADriveCarPawn::BeginPlay()
 {
     Super::BeginPlay();
     AIWaypoints = {
-        FVector(1800, 0, 100), FVector(1800, 650, 100),
-        FVector(-1800, 650, 100), FVector(-1800, -650, 100),
-        FVector(1800, -650, 100), FVector(1800, 0, 100)
+        FVector(1800, 0, 10), FVector(1800, 650, 10),
+        FVector(-1800, 650, 10), FVector(-1800, -650, 10),
+        FVector(1800, -650, 10), FVector(1800, 0, 10)
     };
 }
 
@@ -110,7 +110,6 @@ void ADriveCarPawn::Tick(float DeltaSeconds)
     if (bAIControlled) UpdateAI();
 
     const float SafeDt = FMath::Min(DeltaSeconds, 0.05f);
-    const float Direction = CurrentSpeed >= 0.0f ? 1.0f : -1.0f;
     CurrentSpeed += ThrottleInput * Acceleration * SafeDt;
     if (BrakeInput > 0.01f)
         CurrentSpeed = FMath::FInterpConstantTo(CurrentSpeed, 0.0f, SafeDt, BrakeStrength * BrakeInput);
