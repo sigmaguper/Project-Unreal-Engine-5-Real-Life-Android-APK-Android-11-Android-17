@@ -10,4 +10,5 @@ class REALDRIVE_API ARealDriveGameMode : public AGameModeBase
 public:
     ARealDriveGameMode();
     virtual void BeginPlay() override;
+    virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
 };
